@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.title }} | JobPortal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .job-detail {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        .company {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .skills {
+            margin-bottom: 25px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        Job<span>Portal</span>
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/jobs/">Jobs</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <a href="/jobs/" class="back">← Back to Jobs</a>
+
+    <div class="job-detail">
+
+        <h1>{{ job.title }}</h1>
+
+        <p class="company">
+            {{ job.company }}
+        </p>
+
+        <p class="details">
+            📍 {{ job.location }}
+            &nbsp; | &nbsp;
+            💼 {{ job.job_type }}
+            {% if job.salary %}
+            &nbsp; | &nbsp;
+            💰 {{ job.salary }}
+            {% endif %}
+        </p>
+         
+        <p class="category">
+            {{ job.category }}
+        </p>
+        <h2>Job Description</h2>
+
+        <p class="description">
+            {{ job.description }}
+        </p>
+
+        <h2>Required Skills</h2>
+
+        <p class="skills">
+            {{ job.skills }}
+        </p>
+
+        {% if job.application_deadline %}
+            <p>
+                <strong>Application Deadline:</strong>
+                {{ job.application_deadline }}
+            </p>
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'apply_job' job.id %}" class="apply-btn">
+            Apply Now
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

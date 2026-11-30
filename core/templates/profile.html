@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | JobPortal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .profile-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .resume {
+            margin-bottom: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Job<span>Portal</span>
+    </div>
+
+    <div>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'jobs' %}">Jobs</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="profile-box">
+
+        <h1>My Profile</h1>
+
+        <p class="subtitle">
+            Keep your profile updated for better job opportunities.
+        </p>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="full_name"
+                value="{{ profile.full_name }}"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label>Phone Number</label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ profile.phone }}"
+                placeholder="Enter your phone number"
+                required
+            >
+
+
+            <label>Education</label>
+
+            <input
+                type="text"
+                name="education"
+                value="{{ profile.education }}"
+                placeholder="Example: B.Tech - Computer Science"
+                required
+            >
+
+
+            <label>Skills</label>
+
+            <textarea
+                name="skills"
+                placeholder="Example: Python, Django, HTML, CSS, JavaScript"
+                required
+            >{{ profile.skills }}</textarea>
+
+
+            <label>Resume</label>
+
+            {% if profile.resume %}
+                <div class="resume">
+                    Current resume: {{ profile.resume.name }}
+                </div>
+            {% endif %}
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf,.doc,.docx"
+            >
+
+
+            <button type="submit">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

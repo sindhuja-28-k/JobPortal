@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Applications | JobPortal</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .application {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .application h2 {
+            margin-bottom: 8px;
+        }
+
+        .company {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e8f0ff;
+            color: #2563eb;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Job<span>Portal</span>
+    </div>
+
+    <div>
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'jobs' %}">
+            Jobs
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>My Applications</h1>
+
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <div class="application">
+
+                <h2>
+                    {{ application.job.title }}
+                </h2>
+
+                <div class="company">
+                    {{ application.job.company }}
+                </div>
+
+                <div class="date">
+                    Applied on:
+                    {{ application.applied_date|date:"d M Y" }}
+                </div>
+
+                <span class="status">
+                    {{ application.status }}
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No applications yet</h2>
+
+            <p>
+                Browse jobs and apply for opportunities
+                that match your skills.
+            </p>
+
+            <a href="{% url 'jobs' %}">
+                Browse Jobs
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
